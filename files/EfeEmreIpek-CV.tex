@@ -1,0 +1,132 @@
+\documentclass[10pt, a4paper]{article}
+
+% ---------- Engine / fonts ----------
+\usepackage{iftex}
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1 % machine-readable text for ATS parsers
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+\fi
+\usepackage{XCharter}      % Charter: works with pdfLaTeX, XeLaTeX and LuaLaTeX
+\usepackage{fontawesome5}
+\usepackage{accsupp}
+% Icon glyphs have no Unicode mapping; ActualText makes text extraction (ATS) read a label instead of glyph garbage.
+\newcommand{\icon}[2]{\BeginAccSupp{method=plain,ActualText={#1}}#2\EndAccSupp{}}
+
+% ---------- Layout ----------
+\usepackage[top=1.4cm, bottom=1.4cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{RGB}{0, 79, 144}
+\definecolor{muted}{RGB}{90, 90, 90}
+
+\usepackage[
+    pdftitle={Efe Emre Ipek - CV},
+    pdfauthor={Efe Emre Ipek},
+    colorlinks=true,
+    urlcolor=accent
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+
+\titleformat{\section}
+    {\needspace{4\baselineskip}\color{accent}\large\bfseries}
+    {}{0pt}{}
+    [\vspace{1pt}{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+\setlist[itemize]{leftmargin=12pt, topsep=2pt, itemsep=1pt, parsep=0pt, label={\textbullet}}
+
+% Title line of an entry: left part, right-aligned date or link.
+\newcommand{\entry}[2]{{#1\hfill{\color{muted}#2}\par}}
+\newcommand{\entrygap}{\vspace{6pt}}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+    {\fontsize{26pt}{28pt}\selectfont\bfseries\color{accent}Efe Emre Ipek}\\[5pt]
+    {\large Unity Developer}\\[6pt]
+    \small
+    \icon{Location:}{\faMapMarker*}~Istanbul, Türkiye
+    \quad \icon{Email:}{\faEnvelope}~\href{mailto:ipekefeemre@gmail.com}{ipekefeemre@gmail.com}
+    \quad \icon{Phone:}{\faPhone}~\href{tel:+905348278776}{+90 534 827 87 76}\\[3pt]
+    \icon{Portfolio:}{\faGlobe}~\href{https://efeemreipek.github.io/portfolio}{efeemreipek.github.io/portfolio}
+    \quad \icon{itch.io:}{\faItchIo}~\href{https://ghostpy.itch.io/}{ghostpy.itch.io}
+    \quad \icon{GitHub:}{\faGithub}~\href{https://github.com/efeemreipek}{github.com/efeemreipek}
+    \quad \icon{LinkedIn:}{\faLinkedin}~\href{https://linkedin.com/in/efeemreipek}{linkedin.com/in/efeemreipek}
+\end{center}
+
+% ---------- Summary ----------
+\section{Summary}
+Unity Developer with two shipped Steam titles and a published Unity Asset Store tool. Works across gameplay systems, UI, editor tooling and performance, with a Mathematics degree behind the systems work.
+
+% ---------- Skills ----------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+    Engine \& Language   & C\#, Unity 6, URP (Render Graph), Cinemachine, Timeline, Input System \\
+    Systems              & Gameplay programming, UI and gamepad input, editor tooling, data-driven content pipelines, online multiplayer (Photon Fusion 2) \\
+    Architecture         & VContainer (dependency injection), UniTask, MessagePipe, DOTween, LitMotion \\
+    Performance \& Testing & Profiling, GC allocation reduction (ZString), occlusion culling, NUnit \\
+    Workflow             & Git, Notion, AI-assisted development (Claude Code), code review \\
+\end{tabularx}
+
+% ---------- Experience ----------
+\section{Experience}
+
+\entry{\textbf{Unity Developer}, Ludu Arts}{Nov 2025 -- Present}
+\vspace{2pt}
+{\emph{Football Life Simulator} (Unity 6, PC/Steam): football career and life-sim game\par}
+{\small\color{muted}From pre-release through the v1.0 launch and post-launch updates; over 600 merged pull requests.\par}
+\begin{itemize}
+    \item Built core gameplay systems: life-sim needs (hunger, bladder, pass-out, incidents), lifepath and stat-milestone progression, and the season-end transfer and vacation flow.
+    \item Built match cutscene and scenario content, including halftime, World Cup and substitution scenes, quick-time-event choices, slow motion and post-game celebrations.
+    \item Designed a data-driven quest pipeline that compiles JSON quest specs into runtime quests, with localization export, NPC database updates and automated tests.
+    \item Led the UI rework and full gamepad support across menus, HUD, map, driving, minigames and the phone.
+    \item Improved runtime performance: removed per-frame GC allocations, cut font memory, stopped canvases rebuilding every frame and baked open-world occlusion culling.
+    \item Built editor tools (a Trailer Camera tool, a match scenario tester, an NPC route validator) and moved systems to VContainer dependency injection.
+    \item Built AI-assisted development tooling: custom Unity editor-automation commands for profiling, memory analysis and automated gamepad play-testing.
+\end{itemize}
+\vspace{2pt}
+{\emph{Panic Crew} (PC/Steam): developed gameplay features and integrated online multiplayer with Photon Fusion 2.\par}
+
+\entrygap
+\entry{\textbf{QA Tester}, Clay Token Game Studio}{Jan 2025 -- Nov 2025}
+\begin{itemize}
+    \item Manually tested \emph{Steel Swarm: Apocalypse} before and after release, reporting bugs and UX issues.
+\end{itemize}
+
+% ---------- Projects ----------
+\section{Projects}
+
+\entry{\textbf{In-Editor Physics Simulator}}{\href{https://assetstore.unity.com/packages/tools/physics/in-editor-physics-simulator-330021}{Unity Asset Store}}
+\begin{itemize}
+    \item Published Unity Editor tool that runs physics simulation in Edit Mode, without adding physics components.
+    \item Lets designers test physics interactions instantly during level design, without entering Play Mode.
+    \item Features custom physics materials, wind forces, animation recording and real-time object manipulation.
+\end{itemize}
+
+\entrygap
+\entry{\textbf{Supermarket Simulation Game}}{\href{https://github.com/efeemreipek/supermarket-simulator-clone}{GitHub}}
+\begin{itemize}
+    \item 3D first-person supermarket management game, built solo in one month: object interaction, inventory, ordering, point of sale, customer satisfaction, and queueing AI customers written as async logic with UniTask.
+\end{itemize}
+
+\entrygap
+\entry{\textbf{Published Games}}{\href{https://ghostpy.itch.io/}{ghostpy.itch.io}}
+\begin{itemize}
+    \item Released 15+ games on itch.io: standalone titles such as \emph{Dreadlight} (2.5D souls-like) and game-jam entries including \emph{MetroScale} for GMTK Game Jam 2024.
+\end{itemize}
+
+% ---------- Education ----------
+\section{Education}
+\entry{\textbf{Yıldız Technical University}, B.Sc. Mathematics}{Sept 2019 -- June 2024}
+
+\end{document}
